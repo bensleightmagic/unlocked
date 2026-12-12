@@ -303,7 +303,11 @@ function ensureOfflineManifestAndServiceWorker(): {
   try {
     if (typeof document !== 'undefined' && document.head) {
       const existingManifest = document.querySelector('link[rel="manifest"]');
-      if (!existingManifest && typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
+      if (
+        !existingManifest &&
+        typeof Blob !== 'undefined' &&
+        typeof URL !== 'undefined'
+      ) {
         const manifestObj = {
           name: 'iPhone Lock & Home',
           short_name: 'Lock & Home',
