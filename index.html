@@ -4,18 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>iOS Lock Screen</title>
+  <meta name="theme-color" content="#0b1938">
+  <title>iOS Liquid Glass Unlocked</title>
   <style>
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring-ease: cubic-bezier(0.22, 1.25, 0.36, 1);
       --glass-bg: rgba(255, 255, 255, 0.16);
       --glass-bg-active: rgba(255, 255, 255, 0.34);
-      --glass-border: rgba(255, 255, 255, 0.32);
+      --glass-border: rgba(255, 255, 255, 0.34);
       --glass-border-subtle: rgba(255, 255, 255, 0.22);
-      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-      --ios-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --spring-ease: cubic-bezier(0.18, 0.9, 0.28, 1);
+      --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     * {
@@ -30,34 +32,42 @@
     html, body {
       width: 100%;
       height: 100%;
+      min-height: 100dvh;
       overflow: hidden;
-      font-family: var(--font-system);
-      background: #0a0c12;
+      background: #0b1938;
       color: #fff;
+      font-family: var(--font-system);
     }
 
-    /* Desktop iPhone Preview Frame Stage */
     .stage {
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100dvh;
+      height: -webkit-fill-available;
       display: flex;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(56, 114, 255, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.18), transparent 45%),
-        #07090f;
+      background: #0b1938;
+      position: relative;
+      overflow: hidden;
     }
 
     .device {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100dvh;
+      height: -webkit-fill-available;
       overflow: hidden;
-      background: #000;
+      background: #0b1938;
     }
 
-    @media (min-width: 520px) and (min-height: 700px) {
+    @media (min-width: 501px) and (min-height: 700px) {
+      .stage {
+        background:
+          radial-gradient(circle at 20% 20%, rgba(56, 114, 255, 0.24), transparent 45%),
+          radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.20), transparent 45%),
+          #07090f;
+      }
+
       .device {
         width: 393px;
         height: 852px;
@@ -69,36 +79,35 @@
       }
     }
 
-    /* Wallpaper Layer */
+    /* Wallpaper & Blur Scrim (inset -12px prevents edge/notch black bars) */
     .wallpaper {
       position: absolute;
-      inset: 0;
+      inset: -12px;
       z-index: 1;
       background:
-        radial-gradient(ellipse at 22% 18%, rgba(125, 211, 252, 0.85) 0%, transparent 52%),
-        radial-gradient(ellipse at 78% 24%, rgba(192, 132, 252, 0.75) 0%, transparent 48%),
-        radial-gradient(ellipse at 50% 62%, rgba(59, 130, 246, 0.82) 0%, transparent 58%),
-        radial-gradient(ellipse at 18% 84%, rgba(244, 114, 182, 0.62) 0%, transparent 52%),
-        linear-gradient(160deg, #0b1938 0%, #162e66 42%, #24194a 100%);
+        radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.72), transparent 44%),
+        radial-gradient(circle at 82% 24%, rgba(168, 85, 247, 0.68), transparent 46%),
+        radial-gradient(circle at 52% 76%, rgba(14, 165, 233, 0.56), transparent 52%),
+        linear-gradient(155deg, #0b1938 0%, #1d3573 46%, #311d63 100%);
       transition: transform 0.55s var(--ios-ease);
     }
 
     .wallpaper-glass-arc {
       position: absolute;
-      width: 165%;
-      height: 72%;
-      left: -32%;
-      top: 26%;
+      width: 170%;
+      height: 68%;
+      left: -35%;
+      top: 32%;
       border-radius: 50%;
       background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0.24) 0%,
-        rgba(147, 197, 253, 0.14) 36%,
-        rgba(255, 255, 255, 0.02) 100%
+        rgba(125, 211, 252, 0.14) 42%,
+        rgba(255, 255, 255, 0.0) 100%
       );
-      border-top: 1px solid rgba(255, 255, 255, 0.35);
-      filter: blur(8px);
-      transform: rotate(-10deg);
+      border-top: 1px solid rgba(255, 255, 255, 0.36);
+      filter: blur(12px);
+      transform: rotate(-8deg);
       pointer-events: none;
     }
 
@@ -108,21 +117,32 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
+      display: none;
       opacity: 0;
       pointer-events: none;
+      z-index: 2;
+    }
+
+    .wallpaper.has-custom {
+      background-size: cover !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
     }
 
     .wallpaper.has-custom .wallpaper-custom {
+      display: block;
       opacity: 1;
     }
 
     .wallpaper.has-custom .wallpaper-glass-arc {
+      display: none;
       opacity: 0;
     }
 
     .wallpaper-blur-scrim {
       position: absolute;
-      inset: 0;
+      inset: -12px;
       z-index: 2;
       background: rgba(8, 12, 24, 0.18);
       backdrop-filter: blur(0px);
@@ -144,67 +164,64 @@
     }
 
     .device[data-state="home"] .wallpaper {
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
-    /* =========================================================================
-       DISCREET PEEK READOUT (Hidden completely until Messages long-press)
-       ========================================================================= */
+    /* Discreet Messages Peek Readout */
     .peek-readout {
       position: absolute;
-      top: 18px;
+      top: calc(env(safe-area-inset-top, 18px) + 10px);
       right: 26px;
       z-index: 95;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.85);
       font-variant-numeric: tabular-nums;
       pointer-events: none;
       opacity: 0;
+      visibility: hidden;
       transition: opacity 0.12s ease;
     }
 
-    .device.status-dark .peek-readout {
-      color: rgba(17, 19, 24, 0.75);
+    .device.peek-dark .peek-readout {
+      color: rgba(17, 19, 24, 0.82);
     }
 
     .peek-readout.visible {
       opacity: 1;
+      visibility: visible;
     }
 
-    /* =========================================================================
-       SCREEN LAYERS
-       ========================================================================= */
+    /* Screens with explicit opacity + visibility + pointer-events */
     .screen {
       position: absolute;
       inset: 0;
       z-index: 10;
       display: flex;
       flex-direction: column;
-      transition: opacity 0.42s var(--ios-ease), transform 0.52s var(--ios-ease);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.36s var(--ios-ease), transform 0.46s var(--ios-ease), visibility 0.36s linear;
       will-change: opacity, transform;
     }
 
-    /* LOCK SCREEN */
+    /* Lock Screen */
     .lock-screen {
-      padding: 78px 24px 32px;
+      padding: calc(env(safe-area-inset-top, 20px) + 56px) 24px calc(env(safe-area-inset-bottom, 0px) + 34px);
       align-items: center;
       justify-content: space-between;
+      transform: translateY(-24px) scale(0.98);
+      touch-action: pan-y;
+    }
+
+    .device[data-state="lock"] .lock-screen {
       opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translateY(0) scale(1);
-    }
-
-    .device[data-state="passcode"] .lock-screen {
-      opacity: 0;
-      transform: translateY(-48px) scale(0.96);
-      pointer-events: none;
-    }
-
-    .device[data-state="home"] .lock-screen {
-      opacity: 0;
-      transform: scale(1.08);
-      pointer-events: none;
+      z-index: 20;
     }
 
     .lock-top {
@@ -216,8 +233,8 @@
     }
 
     .lock-icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -232,10 +249,8 @@
       letter-spacing: -0.015em;
       color: rgba(255, 255, 255, 0.88);
       text-shadow: 0 1px 12px rgba(0, 0, 0, 0.2);
-      margin-bottom: -4px;
     }
 
-    /* Liquid Glass translucent Clock */
     .lock-time {
       font-size: 98px;
       font-weight: 600;
@@ -252,7 +267,6 @@
       background-clip: text;
       color: transparent;
       filter: drop-shadow(0 6px 24px rgba(10, 20, 50, 0.28));
-      position: relative;
     }
 
     .lock-bottom {
@@ -298,29 +312,23 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       color: rgba(255, 255, 255, 0.78);
-      opacity: 0.9;
     }
 
-    /* PASSCODE SCREEN */
+    /* Passcode Screen */
     .passcode-screen {
-      padding: 96px 24px 36px;
+      padding: calc(env(safe-area-inset-top, 20px) + 68px) 24px calc(env(safe-area-inset-bottom, 0px) + 32px);
       align-items: center;
       justify-content: space-between;
-      opacity: 0;
-      transform: translateY(34px) scale(0.98);
-      pointer-events: none;
+      transform: translateY(32px) scale(0.98);
+      touch-action: manipulation;
     }
 
     .device[data-state="passcode"] .passcode-screen {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      visibility: visible;
       pointer-events: auto;
-    }
-
-    .device[data-state="home"] .passcode-screen {
-      opacity: 0;
-      transform: scale(1.1);
-      pointer-events: none;
+      transform: translateY(0) scale(1);
+      z-index: 20;
     }
 
     .passcode-header {
@@ -328,7 +336,7 @@
       flex-direction: column;
       align-items: center;
       gap: 20px;
-      margin-top: 26px;
+      margin-top: 24px;
     }
 
     .passcode-title {
@@ -410,6 +418,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.22s ease, transform 0.12s var(--spring-ease);
     }
 
@@ -441,7 +450,7 @@
 
     .passcode-actions {
       width: 100%;
-      padding: 0 14px;
+      padding: 0 14px calc(env(safe-area-inset-bottom, 0px) + 4px);
       margin-top: 28px;
       display: flex;
       justify-content: space-between;
@@ -457,6 +466,7 @@
       font-weight: 500;
       padding: 10px 8px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: opacity 0.15s ease;
     }
 
@@ -464,28 +474,28 @@
       opacity: 0.5;
     }
 
-    /* =========================================================================
-       HOME SCREEN (iOS 26/27 LIQUID GLASS ICONS & DOCK)
-       ========================================================================= */
+    /* Home Screen */
     .home-screen {
-      padding: 46px 22px 22px;
+      padding: calc(env(safe-area-inset-top, 20px) + 34px) 22px calc(env(safe-area-inset-bottom, 0px) + 22px);
       justify-content: space-between;
-      opacity: 0;
-      transform: scale(0.88);
-      pointer-events: none;
+      transform: scale(0.92);
+      touch-action: manipulation;
     }
 
     .device[data-state="home"] .home-screen {
       opacity: 1;
-      transform: scale(1);
+      visibility: visible;
       pointer-events: auto;
+      transform: scale(1);
+      z-index: 20;
     }
 
     .app-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px 14px;
+      gap: 20px 16px;
       width: 100%;
+      margin-top: 8px;
     }
 
     .app-item {
@@ -505,13 +515,10 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.52),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+        0 8px 20px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: transform 0.14s var(--spring-ease);
     }
 
@@ -519,155 +526,130 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.0) 48%);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 68%);
       pointer-events: none;
+      z-index: 3;
     }
 
-    .app-icon svg {
-      width: 34px;
-      height: 34px;
+    .app-icon svg.ios-art {
+      width: 100%;
+      height: 100%;
+      display: block;
       position: relative;
       z-index: 1;
+    }
+
+    .app-item:active .app-icon,
+    .dock .app-icon:active {
+      transform: scale(0.92);
     }
 
     .app-label {
       font-size: 11.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.94);
+      color: rgba(255, 255, 255, 0.95);
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
       letter-spacing: -0.01em;
     }
 
-    /* Individual icon liquid-glass tints */
-    .ic-facetime { background: linear-gradient(180deg, rgba(52, 199, 89, 0.85), rgba(36, 160, 68, 0.82)); }
-    .ic-calendar { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(236, 240, 246, 0.85)); color: #1c1c1e; }
-    .ic-photos   { background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(242, 245, 250, 0.84)); }
-    .ic-camera   { background: linear-gradient(180deg, rgba(160, 165, 175, 0.78), rgba(92, 96, 106, 0.82)); }
-    .ic-mail     { background: linear-gradient(180deg, rgba(58, 160, 255, 0.88), rgba(10, 108, 255, 0.86)); }
-    .ic-clock    { background: linear-gradient(180deg, rgba(32, 34, 42, 0.86), rgba(10, 11, 16, 0.90)); }
-    .ic-maps     { background: linear-gradient(180deg, rgba(96, 214, 152, 0.86), rgba(45, 168, 115, 0.84)); }
-    .ic-weather  { background: linear-gradient(180deg, rgba(64, 169, 255, 0.88), rgba(24, 104, 214, 0.86)); }
-    .ic-notes    { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(244, 241, 228, 0.88)); }
-    .ic-music    { background: linear-gradient(180deg, rgba(255, 92, 116, 0.88), rgba(250, 35, 59, 0.86)); }
-    .ic-appstore { background: linear-gradient(180deg, rgba(46, 168, 255, 0.88), rgba(20, 110, 245, 0.86)); }
-    .ic-settings { background: linear-gradient(180deg, rgba(165, 170, 180, 0.82), rgba(96, 100, 110, 0.86)); }
-    .ic-phone    { background: linear-gradient(180deg, rgba(72, 218, 106, 0.88), rgba(34, 178, 70, 0.86)); }
-    .ic-safari   { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(235, 244, 255, 0.86)); }
-    .ic-messages { background: linear-gradient(180deg, rgba(84, 222, 114, 0.88), rgba(38, 186, 74, 0.86)); }
+    /* Authentic iOS icon surfaces */
+    .ic-safari   { background: linear-gradient(180deg, #49beff 0%, #0a6cff 100%); }
+    .ic-music    { background: linear-gradient(180deg, #ff5d78 0%, #fa233b 100%); }
+    .ic-messages { background: linear-gradient(180deg, #68e87e 0%, #22b640 100%); }
+    .ic-phone    { background: linear-gradient(180deg, #65e37c 0%, #24b342 100%); }
+    .ic-mail     { background: linear-gradient(180deg, #4cb2ff 0%, #0b6efd 100%); }
+    .ic-photos   { background: linear-gradient(180deg, #ffffff 0%, #f4f6fa 100%); }
+    .ic-camera   { background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%); }
+    .ic-settings { background: linear-gradient(180deg, #8e96a0 0%, #555c66 100%); }
+    .ic-notes    { background: linear-gradient(180deg, #fffdf7 0%, #f7f4e8 100%); }
+    .ic-calendar { background: linear-gradient(180deg, #ffffff 0%, #f1f4f8 100%); color: #1c1c1e; }
+    .ic-clock    { background: linear-gradient(180deg, #1b1d24 0%, #090a0d 100%); }
+    .ic-weather  { background: linear-gradient(180deg, #5cc6ff 0%, #1677f2 100%); }
+    .ic-maps     { background: linear-gradient(180deg, #eef7f2 0%, #d8efe4 100%); }
+    .ic-appstore { background: linear-gradient(180deg, #38b6ff 0%, #0f62fe 100%); }
+    .ic-wallet   { background: linear-gradient(180deg, #24272e 0%, #0f1115 100%); }
+    .ic-reminders{ background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 100%); }
 
     .cal-day-name {
       font-size: 9px;
       font-weight: 700;
-      color: #ff3b30;
       text-transform: uppercase;
+      color: #ff3b30;
       letter-spacing: 0.04em;
       line-height: 1;
       margin-top: 2px;
     }
 
     .cal-day-num {
-      font-size: 29px;
+      font-size: 30px;
       font-weight: 300;
-      color: #111318;
       line-height: 1.05;
+      color: #111318;
+      font-variant-numeric: tabular-nums;
     }
 
-    .home-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-    }
-
-    .page-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .page-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-    }
-
-    .page-dot.active {
-      background: #ffffff;
-    }
-
-    /* Translucent Liquid Glass Dock */
     .dock {
+      position: relative;
+      z-index: 25;
+      pointer-events: auto;
       width: 100%;
       padding: 14px 16px;
       border-radius: 34px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(32px) saturate(195%);
-      -webkit-backdrop-filter: blur(32px) saturate(195%);
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
       box-shadow:
-        0 12px 34px rgba(0, 0, 0, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        0 12px 34px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.44);
       display: flex;
       justify-content: space-around;
       align-items: center;
     }
 
-    /* Bottom Home Indicator */
     .home-indicator {
       position: absolute;
-      bottom: 8px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
       left: 50%;
       transform: translateX(-50%);
       width: 138px;
       height: 5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.88);
-      z-index: 45;
-      pointer-events: none;
+      z-index: 40;
+      cursor: pointer;
     }
 
-    /* =========================================================================
-       HIDDEN PERFORMER SETTINGS DRAWER
-       ========================================================================= */
+    /* Performer Settings Sheet */
     .settings-overlay {
       position: absolute;
       inset: 0;
       z-index: 120;
-      background: rgba(0, 0, 0, 0.56);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: rgba(0, 0, 0, 0.46);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: flex-end;
-      justify-content: center;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.28s var(--ios-ease), visibility 0.28s linear;
     }
 
     .settings-overlay.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
     .settings-sheet {
       width: 100%;
-      max-height: 86%;
-      overflow-y: auto;
-      background: rgba(22, 24, 30, 0.92);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 30px 30px 0 0;
-      padding: 14px 20px 32px;
-      color: #f5f7fa;
-      transform: translateY(24px);
-      transition: transform 0.28s var(--ios-ease);
+      border-radius: 34px 34px 0 0;
+      background: rgba(28, 30, 38, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 14px 20px calc(env(safe-area-inset-bottom, 0px) + 30px);
+      transform: translateY(100%);
+      transition: transform 0.36s var(--ios-ease);
     }
 
     .settings-overlay.open .settings-sheet {
@@ -675,7 +657,7 @@
     }
 
     .sheet-grabber {
-      width: 40px;
+      width: 38px;
       height: 5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.28);
@@ -684,35 +666,33 @@
 
     .sheet-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
 
     .sheet-title {
       font-size: 18px;
       font-weight: 600;
-      letter-spacing: -0.015em;
     }
 
     .sheet-close-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
       color: #fff;
-      font-family: var(--font-system);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .settings-group {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
-      margin-bottom: 14px;
       overflow: hidden;
+      margin-bottom: 14px;
     }
 
     .settings-row {
@@ -722,6 +702,255 @@
       padding: 14px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 15px;
+    }
+
+    .device[data-state="home"] .home-screen {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+      z-index: 20;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 14px;
+      width: 100%;
+      align-items: start;
+    }
+
+    .weather-widget {
+      grid-column: span 2;
+      grid-row: span 2;
+      height: 100%;
+      min-height: 162px;
+      border-radius: 22px;
+      padding: 14px 16px;
+      background: rgba(45, 51, 61, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .weather-loc {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .weather-temp {
+      font-size: 46px;
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .weather-cond {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .weather-hl {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.76);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .widget-wrap {
+      grid-column: span 2;
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      transition: transform 0.14s var(--spring-ease);
+    }
+
+    .app-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0) 65%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .app-icon svg.ios-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-item:active .app-icon,
+    .dock .app-icon:active {
+      transform: scale(0.92);
+    }
+
+    .app-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 74px;
+    }
+
+    .cloud-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      max-width: 82px;
+    }
+
+    .cloud-sub svg {
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    /* Authentic iOS & screenshot icon surfaces */
+    .ic-facetime { background: linear-gradient(180deg, #63e67a 0%, #28b446 100%); }
+    .ic-calendar { background: linear-gradient(180deg, #ffffff 0%, #f1f4f8 100%); color: #1c1c1e; }
+    .ic-photos   { background: linear-gradient(180deg, #ffffff 0%, #f4f6fa 100%); }
+    .ic-camera   { background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%); }
+    .ic-mail     { background: linear-gradient(180deg, #4cb2ff 0%, #0b6efd 100%); }
+    .ic-clock    { background: linear-gradient(180deg, #1b1d24 0%, #090a0d 100%); }
+    .ic-maps     { background: linear-gradient(180deg, #eef7f2 0%, #d8efe4 100%); }
+    .ic-notes    { background: linear-gradient(180deg, #fffdf7 0%, #f7f4e8 100%); }
+    .ic-music    { background: linear-gradient(180deg, #ff5d78 0%, #fa233b 100%); }
+    .ic-appstore { background: linear-gradient(180deg, #38b6ff 0%, #0f62fe 100%); }
+    .ic-wallet   { background: linear-gradient(180deg, #24272e 0%, #0f1115 100%); }
+    .ic-reminders{ background: linear-gradient(180deg, #ffffff 0%, #f2f4f7 100%); }
+    .ic-phone    { background: linear-gradient(180deg, #65e37c 0%, #24b342 100%); }
+    .ic-safari   { background: linear-gradient(180deg, #49beff 0%, #0a6cff 100%); }
+    .ic-messages { background: linear-gradient(180deg, #68e87e 0%, #22b640 100%); }
+    .ic-folder   {
+      background: rgba(188, 200, 218, 0.44);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      padding: 6px;
+    }
+    .ic-replit   { background: #f26207; }
+    .ic-unzip    { background: #f3f4f6; }
+    .ic-bookmarks{ background: #6b6e75; }
+    .ic-playglade{ background: #090a0f; }
+    .ic-github   { background: #ffffff; }
+    .ic-metaai   { background: #ffffff; }
+    .ic-cognito  { background: #141821; }
+    .ic-pokemon  { background: #4c3b9c; }
+
+    .folder-mini-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 3px;
+    }
+
+    .folder-mini-tile {
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: 800;
+      color: #fff;
+      overflow: hidden;
+    }
+    .home-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .search-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(108, 121, 140, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .dock {
+      position: relative;
+      z-index: 25;
+      pointer-events: auto;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 32px;
+      background: rgba(164, 178, 198, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(32px) saturate(185%);
+      -webkit-backdrop-filter: blur(32px) saturate(185%);
+      box-shadow:
+        0 12px 34px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
     }
 
     .settings-row:last-child {
@@ -801,7 +1030,7 @@
       </div>
       <div class="wallpaper-blur-scrim"></div>
 
-      <!-- Discreet Peek Readout (only visible while long-pressing Messages icon) -->
+      <!-- Discreet Peek Readout -->
       <div class="peek-readout" id="peekReadout"></div>
 
       <!-- LOCK SCREEN -->
@@ -866,168 +1095,276 @@
       <!-- HOME SCREEN -->
       <section class="screen home-screen" id="homeScreen">
         <div class="app-grid" id="appGrid">
-          <!-- FaceTime -->
+          <!-- 1. Safari -->
           <div class="app-item">
-            <div class="app-icon ic-facetime">
-              <svg viewBox="0 0 32 32" fill="#fff"><path d="M5 10.5A2.5 2.5 0 0 1 7.5 8h11a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 5 21.5v-11Zm17.5 3.1 4.2-2.7a1 1 0 0 1 1.5.85v8.5a1 1 0 0 1-1.5.85l-4.2-2.7v-4.8Z"/></svg>
+            <div class="app-icon ic-safari">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#147efb"/>
+                <circle cx="32" cy="32" r="24" fill="none" stroke="#fff" stroke-width="2.2"/>
+                <polygon points="32,32 45.5,18.5 36.2,35.5" fill="#ff3b30"/>
+                <polygon points="32,32 18.5,45.5 27.8,28.5" fill="#fff"/>
+                <circle cx="32" cy="32" r="2.6" fill="#fff"/>
+              </svg>
             </div>
-            <span class="app-label">FaceTime</span>
+            <span class="app-label">Safari</span>
           </div>
 
-          <!-- Calendar -->
+          <!-- 2. Apple Music -->
           <div class="app-item">
-            <div class="app-icon ic-calendar" style="flex-direction:column;">
-              <span class="cal-day-name" id="calDayName">SUN</span>
-              <span class="cal-day-num" id="calDayNum">20</span>
+            <div class="app-icon ic-music">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#fa233b"/>
+                <path d="M46 14.5v26.8a6.8 6.8 0 1 1-3.4-5.9V23.4l-18 3.9v17.2a6.8 6.8 0 1 1-3.4-5.9V21.5L46 14.5Z" fill="#fff"/>
+              </svg>
             </div>
-            <span class="app-label">Calendar</span>
+            <span class="app-label">Music</span>
           </div>
 
-          <!-- Photos -->
+          <!-- 3. Messages -->
+          <div class="app-item">
+            <div class="app-icon ic-messages">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#32d74b"/>
+                <path d="M32 13.5c-11.9 0-21.5 7.9-21.5 17.6 0 5.5 3 10.3 7.7 13.5L16.3 51l8.6-3.7c2.2.6 4.6.9 7.1.9 11.9 0 21.5-7.9 21.5-17.6S43.9 13.5 32 13.5Z" fill="#fff"/>
+              </svg>
+            </div>
+            <span class="app-label">Messages</span>
+          </div>
+
+          <!-- 4. Phone -->
+          <div class="app-item">
+            <div class="app-icon ic-phone">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#32d74b"/>
+                <path d="M44.5 39.8c-2.6 0-5.1-.4-7.4-1.2a2.6 2.6 0 0 0-2.6.6l-3.8 3.8a31 31 0 0 1-13-13l3.8-3.8c.7-.7.9-1.8.6-2.6a22.5 22.5 0 0 1-1.2-7.4c0-1.5-1.2-2.6-2.6-2.6h-6.8c-1.5 0-2.6 1.1-2.6 2.6 0 19.8 16 35.8 35.8 35.8 1.5 0 2.6-1.2 2.6-2.6v-6.8c0-1.4-1.1-2.6-2.6-2.6Z" fill="#fff"/>
+              </svg>
+            </div>
+            <span class="app-label">Phone</span>
+          </div>
+
+          <!-- 5. Mail -->
+          <div class="app-item">
+            <div class="app-icon ic-mail">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#147efb"/>
+                <rect x="10" y="17" width="44" height="30" rx="4.5" fill="#fff"/>
+                <path d="M11.5 18.5 32 34.5l20.5-16" fill="none" stroke="#147efb" stroke-width="3.2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="app-label">Mail</span>
+          </div>
+
+          <!-- 6. Photos -->
           <div class="app-item">
             <div class="app-icon ic-photos">
-              <svg viewBox="0 0 32 32">
-                <ellipse cx="16" cy="9" rx="3.4" ry="6" fill="#ff9f0a" opacity="0.88"/>
-                <ellipse cx="16" cy="23" rx="3.4" ry="6" fill="#0a84ff" opacity="0.88"/>
-                <ellipse cx="9" cy="16" rx="6" ry="3.4" fill="#ff375f" opacity="0.86"/>
-                <ellipse cx="23" cy="16" rx="6" ry="3.4" fill="#30d158" opacity="0.86"/>
-                <ellipse cx="11" cy="11" rx="3.4" ry="5.5" transform="rotate(-45 11 11)" fill="#ff453a" opacity="0.85"/>
-                <ellipse cx="21" cy="21" rx="3.4" ry="5.5" transform="rotate(-45 21 21)" fill="#5e5ce6" opacity="0.85"/>
-                <ellipse cx="21" cy="11" rx="3.4" ry="5.5" transform="rotate(45 21 11)" fill="#ffd60a" opacity="0.85"/>
-                <ellipse cx="11" cy="21" rx="3.4" ry="5.5" transform="rotate(45 11 21)" fill="#bf5af2" opacity="0.85"/>
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#fff"/>
+                <g transform="translate(32,32)">
+                  <ellipse cx="0" cy="-12.5" rx="7.2" ry="12.5" fill="#ff9f0a" opacity="0.9"/>
+                  <ellipse cx="0" cy="12.5" rx="7.2" ry="12.5" fill="#0a84ff" opacity="0.9"/>
+                  <ellipse cx="-12.5" cy="0" rx="12.5" ry="7.2" fill="#ff375f" opacity="0.88"/>
+                  <ellipse cx="12.5" cy="0" rx="12.5" ry="7.2" fill="#30d158" opacity="0.88"/>
+                  <ellipse cx="-8.8" cy="-8.8" rx="7.2" ry="12" transform="rotate(-45 -8.8 -8.8)" fill="#ff453a" opacity="0.86"/>
+                  <ellipse cx="8.8" cy="8.8" rx="7.2" ry="12" transform="rotate(-45 8.8 8.8)" fill="#5e5ce6" opacity="0.86"/>
+                  <ellipse cx="8.8" cy="-8.8" rx="7.2" ry="12" transform="rotate(45 8.8 -8.8)" fill="#ffd60a" opacity="0.86"/>
+                  <ellipse cx="-8.8" cy="8.8" rx="7.2" ry="12" transform="rotate(45 -8.8 8.8)" fill="#bf5af2" opacity="0.86"/>
+                </g>
               </svg>
             </div>
             <span class="app-label">Photos</span>
           </div>
 
-          <!-- Camera -->
+          <!-- 7. Camera -->
           <div class="app-item">
             <div class="app-icon ic-camera">
-              <svg viewBox="0 0 32 32" fill="#1c1c1e"><path d="M11 7h10l1.8 3H27a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 27 26H5a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 5 10h4.2L11 7Zm5 5.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#d1d5db"/>
+                <circle cx="32" cy="32" r="21" fill="#374151"/>
+                <circle cx="32" cy="32" r="15.5" fill="#0f172a"/>
+                <circle cx="32" cy="32" r="9.5" fill="#1d4ed8" opacity="0.72"/>
+                <circle cx="28" cy="28" r="3.4" fill="#93c5fd" opacity="0.8"/>
+              </svg>
             </div>
             <span class="app-label">Camera</span>
           </div>
 
-          <!-- Mail -->
+          <!-- 8. Settings -->
           <div class="app-item">
-            <div class="app-icon ic-mail">
-              <svg viewBox="0 0 32 32" fill="#fff"><path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h19A2.5 2.5 0 0 1 28 9.5v13a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 4 22.5v-13Zm2.4.8L16 17l9.6-6.7-.9-1.3-8.7 6-8.7-6-.9 1.3Z"/></svg>
+            <div class="app-icon ic-settings">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#6b7280"/>
+                <circle cx="32" cy="32" r="15.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-dasharray="6.8 5.2"/>
+                <circle cx="32" cy="32" r="7.2" fill="#6b7280" stroke="#fff" stroke-width="3.2"/>
+              </svg>
             </div>
-            <span class="app-label">Mail</span>
+            <span class="app-label">Settings</span>
           </div>
 
-          <!-- Clock -->
-          <div class="app-item" id="homeClockIcon">
+          <!-- 9. Notes -->
+          <div class="app-item">
+            <div class="app-icon ic-notes">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#fffdf6"/>
+                <rect x="0" y="0" width="64" height="16" fill="#ffd60a"/>
+                <line x1="10" y1="29" x2="54" y2="29" stroke="#d4d4d8" stroke-width="2"/>
+                <line x1="10" y1="40" x2="54" y2="40" stroke="#d4d4d8" stroke-width="2"/>
+                <line x1="10" y1="51" x2="42" y2="51" stroke="#d4d4d8" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="app-label">Notes</span>
+          </div>
+
+          <!-- 10. Calendar -->
+          <div class="app-item">
+            <div class="app-icon ic-calendar" style="flex-direction:column;">
+              <span class="cal-day-name" id="calDayName">Sun</span>
+              <span class="cal-day-num" id="calDayNum">20</span>
+            </div>
+            <span class="app-label">Calendar</span>
+          </div>
+
+          <!-- 11. Clock -->
+          <div class="app-item">
             <div class="app-icon ic-clock">
-              <svg viewBox="0 0 32 32">
-                <circle cx="16" cy="16" r="12" fill="#fff"/>
-                <line x1="16" y1="16" x2="16" y2="8.5" stroke="#111" stroke-width="2" stroke-linecap="round"/>
-                <line x1="16" y1="16" x2="21.5" y2="16" stroke="#111" stroke-width="2" stroke-linecap="round"/>
-                <line x1="16" y1="16" x2="11" y2="21" stroke="#ff9500" stroke-width="1.3" stroke-linecap="round"/>
-                <circle cx="16" cy="16" r="1.4" fill="#ff9500"/>
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#0d0f14"/>
+                <circle cx="32" cy="32" r="24.5" fill="#fff"/>
+                <g stroke="#111318" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="32" y1="10.5" x2="32" y2="14.5"/>
+                  <line x1="32" y1="49.5" x2="32" y2="53.5"/>
+                  <line x1="10.5" y1="32" x2="14.5" y2="32"/>
+                  <line x1="49.5" y1="32" x2="53.5" y2="32"/>
+                </g>
+                <line x1="32" y1="32" x2="22" y2="27" stroke="#111318" stroke-width="3" stroke-linecap="round"/>
+                <line x1="32" y1="32" x2="46" y2="41" stroke="#111318" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="32" y1="35" x2="42" y2="39" stroke="#ff9500" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="32" cy="32" r="2.4" fill="#ff9500"/>
               </svg>
             </div>
             <span class="app-label">Clock</span>
           </div>
 
-          <!-- Maps -->
-          <div class="app-item">
-            <div class="app-icon ic-maps">
-              <svg viewBox="0 0 32 32">
-                <rect x="4" y="4" width="24" height="24" rx="5" fill="#e5f7ee"/>
-                <path d="M4 18h24M14 4v24" stroke="#ffd60a" stroke-width="3.2"/>
-                <circle cx="20" cy="12" r="5" fill="#0a84ff"/>
-                <circle cx="20" cy="12" r="2" fill="#fff"/>
-              </svg>
-            </div>
-            <span class="app-label">Maps</span>
-          </div>
-
-          <!-- Weather -->
+          <!-- 12. Weather -->
           <div class="app-item">
             <div class="app-icon ic-weather">
-              <svg viewBox="0 0 32 32">
-                <circle cx="12" cy="12" r="5.5" fill="#ffd60a"/>
-                <path d="M12.5 23h10.2a4.3 4.3 0 0 0 .4-8.6A5.8 5.8 0 0 0 12 13.6a4.8 4.8 0 0 0 .5 9.4Z" fill="#fff"/>
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#45b7ff"/>
+                    <stop offset="100%" stop-color="#1472f0"/>
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" fill="url(#skyGrad)"/>
+                <circle cx="24" cy="24" r="10" fill="#ffd60a"/>
+                <path d="M21 47h24.5a8.5 8.5 0 0 0 .8-16.9A12.2 12.2 0 0 0 22.5 26.2 9.6 9.6 0 0 0 21 47Z" fill="#fff"/>
               </svg>
             </div>
             <span class="app-label">Weather</span>
           </div>
 
-          <!-- Notes -->
+          <!-- 13. Maps -->
           <div class="app-item">
-            <div class="app-icon ic-notes" style="flex-direction:column;justify-content:flex-start;">
-              <div style="width:100%;height:26%;background:#ffd60a;"></div>
-              <div style="width:74%;height:2px;background:#d1d5db;margin-top:8px;border-radius:2px;"></div>
-              <div style="width:74%;height:2px;background:#d1d5db;margin-top:6px;border-radius:2px;"></div>
-              <div style="width:52%;height:2px;background:#d1d5db;margin-top:6px;border-radius:2px;align-self:flex-start;margin-left:13%;"></div>
+            <div class="app-icon ic-maps">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#eef6f0"/>
+                <path d="M36 0h28v28L36 36Z" fill="#74d680"/>
+                <path d="M0 36 64 14V64H0Z" fill="#ffd60a"/>
+                <path d="M0 16 64 48" stroke="#fff" stroke-width="7"/>
+                <circle cx="25" cy="40" r="11" fill="#0a84ff" stroke="#fff" stroke-width="2.5"/>
+                <polygon points="25,33 30,45 25,42.5 20,45" fill="#fff"/>
+              </svg>
             </div>
-            <span class="app-label">Notes</span>
+            <span class="app-label">Maps</span>
           </div>
 
-          <!-- Music -->
-          <div class="app-item">
-            <div class="app-icon ic-music">
-              <svg viewBox="0 0 32 32" fill="#fff"><path d="M23 6v14.2a3.8 3.8 0 1 1-2-3.35V11.2l-9 2v9.5a3.8 3.8 0 1 1-2-3.35V9.5L23 6Z"/></svg>
-            </div>
-            <span class="app-label">Music</span>
-          </div>
-
-          <!-- App Store -->
+          <!-- 14. App Store -->
           <div class="app-item">
             <div class="app-icon ic-appstore">
-              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
-                <path d="M16 7 8 22M16 7l8 15M6.5 19h19"/>
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#147efb"/>
+                <g stroke="#fff" stroke-width="4.4" stroke-linecap="round">
+                  <line x1="32" y1="14" x2="16" y2="45"/>
+                  <line x1="32" y1="14" x2="48" y2="45"/>
+                  <line x1="12" y1="39.5" x2="52" y2="39.5"/>
+                </g>
               </svg>
             </div>
             <span class="app-label">App Store</span>
           </div>
 
-          <!-- Settings -->
-          <div class="app-item" id="homeSettingsIcon">
-            <div class="app-icon ic-settings">
-              <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4">
-                <circle cx="16" cy="16" r="5"/>
-                <circle cx="16" cy="16" r="9.5" stroke-dasharray="3.2 3.1"/>
+          <!-- 15. Wallet -->
+          <div class="app-item">
+            <div class="app-icon ic-wallet">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#14171d"/>
+                <rect x="11" y="16" width="42" height="10" rx="3" fill="#0a84ff"/>
+                <rect x="11" y="21" width="42" height="10" rx="3" fill="#ff9500"/>
+                <rect x="11" y="26" width="42" height="10" rx="3" fill="#ff3b30"/>
+                <rect x="10" y="31" width="44" height="20" rx="5" fill="#f5e6d8"/>
               </svg>
             </div>
-            <span class="app-label">Settings</span>
+            <span class="app-label">Wallet</span>
+          </div>
+
+          <!-- 16. Reminders -->
+          <div class="app-item">
+            <div class="app-icon ic-reminders">
+              <svg class="ios-art" viewBox="0 0 64 64">
+                <rect width="64" height="64" fill="#fff"/>
+                <circle cx="17" cy="19" r="4.5" fill="none" stroke="#0a84ff" stroke-width="2.6"/>
+                <circle cx="17" cy="32" r="4.5" fill="none" stroke="#ff3b30" stroke-width="2.6"/>
+                <circle cx="17" cy="45" r="4.5" fill="none" stroke="#ff9500" stroke-width="2.6"/>
+                <line x1="27" y1="19" x2="53" y2="19" stroke="#d1d5db" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="27" y1="32" x2="53" y2="32" stroke="#d1d5db" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="27" y1="45" x2="53" y2="45" stroke="#d1d5db" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="app-label">Reminders</span>
           </div>
         </div>
 
-        <div class="home-bottom">
-          <div class="page-dots">
-            <span class="page-dot active"></span>
-            <span class="page-dot"></span>
+        <div class="dock">
+          <!-- Phone -->
+          <div class="app-icon ic-phone" aria-label="Phone">
+            <svg class="ios-art" viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#32d74b"/>
+              <path d="M44.5 39.8c-2.6 0-5.1-.4-7.4-1.2a2.6 2.6 0 0 0-2.6.6l-3.8 3.8a31 31 0 0 1-13-13l3.8-3.8c.7-.7.9-1.8.6-2.6a22.5 22.5 0 0 1-1.2-7.4c0-1.5-1.2-2.6-2.6-2.6h-6.8c-1.5 0-2.6 1.1-2.6 2.6 0 19.8 16 35.8 35.8 35.8 1.5 0 2.6-1.2 2.6-2.6v-6.8c0-1.4-1.1-2.6-2.6-2.6Z" fill="#fff"/>
+            </svg>
           </div>
 
-          <!-- Translucent Liquid Glass Dock -->
-          <div class="dock">
-            <div class="app-icon ic-phone" aria-label="Phone">
-              <svg viewBox="0 0 32 32" fill="#fff"><path d="M22.5 19.6c-1.4 0-2.7-.2-3.9-.6a1.4 1.4 0 0 0-1.4.3l-2 2a16.4 16.4 0 0 1-6.9-6.9l2-2c.4-.4.5-1 .3-1.4a12 12 0 0 1-.6-3.9c0-.8-.6-1.4-1.4-1.4H5.4C4.6 5.7 4 6.3 4 7.1 4 17.5 12.5 26 22.9 26c.8 0 1.4-.6 1.4-1.4v-3.6c0-.8-.6-1.4-1.4-1.4Z"/></svg>
-            </div>
-            <div class="app-icon ic-safari" aria-label="Safari">
-              <svg viewBox="0 0 32 32">
-                <circle cx="16" cy="16" r="11.5" fill="#0a84ff"/>
-                <polygon points="16,16 21.5,10.5 18,18" fill="#ff453a"/>
-                <polygon points="16,16 10.5,21.5 14,14" fill="#fff"/>
-              </svg>
-            </div>
-            <!-- Messages icon: SECRET LONG-PRESS PEEK TRIGGER -->
-            <div class="app-icon ic-messages" id="messagesPeekBtn" aria-label="Messages">
-              <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 6C9.9 6 5 10.2 5 15.3c0 2.9 1.5 5.4 3.9 7.1L7.8 26l4.6-2c1.1.3 2.3.5 3.6.5 6.1 0 11-4.2 11-9.2S22.1 6 16 6Z"/></svg>
-            </div>
-            <div class="app-icon ic-music" aria-label="Music">
-              <svg viewBox="0 0 32 32" fill="#fff"><path d="M23 6v14.2a3.8 3.8 0 1 1-2-3.35V11.2l-9 2v9.5a3.8 3.8 0 1 1-2-3.35V9.5L23 6Z"/></svg>
-            </div>
+          <!-- Safari -->
+          <div class="app-icon ic-safari" aria-label="Safari">
+            <svg class="ios-art" viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#147efb"/>
+              <circle cx="32" cy="32" r="24" fill="none" stroke="#fff" stroke-width="2.2"/>
+              <polygon points="32,32 45.5,18.5 36.2,35.5" fill="#ff3b30"/>
+              <polygon points="32,32 18.5,45.5 27.8,28.5" fill="#fff"/>
+              <circle cx="32" cy="32" r="2.6" fill="#fff"/>
+            </svg>
+          </div>
+
+          <!-- Music -->
+          <div class="app-icon ic-music" aria-label="Music">
+            <svg class="ios-art" viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#fa233b"/>
+              <path d="M46 14.5v26.8a6.8 6.8 0 1 1-3.4-5.9V23.4l-18 3.9v17.2a6.8 6.8 0 1 1-3.4-5.9V21.5L46 14.5Z" fill="#fff"/>
+            </svg>
+          </div>
+
+          <!-- Messages (Discreet Peek Trigger) -->
+          <div class="app-icon ic-messages" id="messagesPeekBtn" aria-label="Messages">
+            <svg class="ios-art" viewBox="0 0 64 64">
+              <rect width="64" height="64" fill="#32d74b"/>
+              <path d="M32 13.5c-11.9 0-21.5 7.9-21.5 17.6 0 5.5 3 10.3 7.7 13.5L16.3 51l8.6-3.7c2.2.6 4.6.9 7.1.9 11.9 0 21.5-7.9 21.5-17.6S43.9 13.5 32 13.5Z" fill="#fff"/>
+            </svg>
           </div>
         </div>
       </section>
 
       <!-- Home Indicator Pill -->
-      <div class="home-indicator"></div>
+      <div class="home-indicator" id="homeIndicator" aria-label="Home Indicator"></div>
 
-      <!-- HIDDEN PERFORMER SETTINGS DRAWER -->
+      <!-- Performer Settings Drawer -->
       <div class="settings-overlay" id="settingsOverlay">
         <div class="settings-sheet">
           <div class="sheet-grabber"></div>
@@ -1038,28 +1375,28 @@
 
           <div class="settings-group">
             <div class="settings-row">
-              <span>Last Captured Code</span>
+              <span>Last Recorded Code</span>
               <span class="captured-badge" id="capturedDisplay">----</span>
             </div>
             <div class="settings-row">
               <span>Passcode Length</span>
               <div class="seg-control">
-                <button class="seg-btn" data-digits="4" id="digits4Btn" type="button">4-Digit</button>
-                <button class="seg-btn" data-digits="6" id="digits6Btn" type="button">6-Digit</button>
+                <button class="seg-btn" id="digits4Btn" type="button">4-Digit</button>
+                <button class="seg-btn" id="digits6Btn" type="button">6-Digit</button>
               </div>
             </div>
             <div class="settings-row">
-              <span>Status Bar Text</span>
+              <span>Peek Text Theme</span>
               <div class="seg-control">
-                <button class="seg-btn" data-status="light" id="statusLightBtn" type="button">Light</button>
-                <button class="seg-btn" data-status="dark" id="statusDarkBtn" type="button">Dark</button>
+                <button class="seg-btn" id="peekLightBtn" type="button">Light</button>
+                <button class="seg-btn" id="peekDarkBtn" type="button">Dark</button>
               </div>
             </div>
             <div class="settings-row">
               <span>Fail First Attempt</span>
               <div class="seg-control">
-                <button class="seg-btn" data-fail="on" id="failFirstOnBtn" type="button">On</button>
-                <button class="seg-btn" data-fail="off" id="failFirstOffBtn" type="button">Off</button>
+                <button class="seg-btn" id="failFirstOnBtn" type="button">On</button>
+                <button class="seg-btn" id="failFirstOffBtn" type="button">Off</button>
               </div>
             </div>
           </div>
@@ -1077,7 +1414,7 @@
           <input type="file" accept="image/*" class="file-input-hidden" id="wallpaperInput">
 
           <button class="sheet-btn primary" id="resetLockBtn" type="button">Lock Device</button>
-          <button class="sheet-btn danger" id="clearCodeBtn" type="button">Clear Captured Passcode</button>
+          <button class="sheet-btn danger" id="clearCodeBtn" type="button">Clear Recorded Code</button>
         </div>
       </div>
 
@@ -1088,11 +1425,11 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'ios_liquid_unlocked_v1';
+      var STORAGE_KEY = 'ios_liquid_unlocked_v2';
 
-      const state = {
+      var state = {
         digits: 4,
-        statusTheme: 'light',
+        peekTheme: 'light',
         failFirstAttempt: true,
         failedAttemptDone: false,
         isShaking: false,
@@ -1101,190 +1438,234 @@
         entered: ''
       };
 
-      const device = document.getElementById('device');
-      const lockScreen = document.getElementById('lockScreen');
-      const lockIconBtn = document.getElementById('lockIconBtn');
-      const lockDate = document.getElementById('lockDate');
-      const lockTime = document.getElementById('lockTime');
-      const calDayName = document.getElementById('calDayName');
-      const calDayNum = document.getElementById('calDayNum');
-      const passcodeDots = document.getElementById('passcodeDots');
-      const keypad = document.getElementById('keypad');
-      const emergencyBtn = document.getElementById('emergencyBtn');
-      const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
-      const homeScreen = document.getElementById('homeScreen');
-      const messagesPeekBtn = document.getElementById('messagesPeekBtn');
-      const peekReadout = document.getElementById('peekReadout');
-      const wallpaper = document.getElementById('wallpaper');
-      const wallpaperCustom = document.getElementById('wallpaperCustom');
+      var device = document.getElementById('device');
+      var lockScreen = document.getElementById('lockScreen');
+      var lockIconBtn = document.getElementById('lockIconBtn');
+      var lockDate = document.getElementById('lockDate');
+      var lockTime = document.getElementById('lockTime');
+      var calDayName = document.getElementById('calDayName');
+      var calDayNum = document.getElementById('calDayNum');
+      var flashlightBtn = document.getElementById('flashlightBtn');
+      var cameraBtn = document.getElementById('cameraBtn');
+      var passcodeDots = document.getElementById('passcodeDots');
+      var keypad = document.getElementById('keypad');
+      var emergencyBtn = document.getElementById('emergencyBtn');
+      var cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+      var homeScreen = document.getElementById('homeScreen');
+      var messagesPeekBtn = document.getElementById('messagesPeekBtn');
+      var peekReadout = document.getElementById('peekReadout');
+      var homeIndicator = document.getElementById('homeIndicator');
+      var wallpaper = document.getElementById('wallpaper');
+      var wallpaperCustom = document.getElementById('wallpaperCustom');
 
-      const settingsOverlay = document.getElementById('settingsOverlay');
-      const closeSettingsBtn = document.getElementById('closeSettingsBtn');
-      const capturedDisplay = document.getElementById('capturedDisplay');
-      const digits4Btn = document.getElementById('digits4Btn');
-      const digits6Btn = document.getElementById('digits6Btn');
-      const statusLightBtn = document.getElementById('statusLightBtn');
-      const statusDarkBtn = document.getElementById('statusDarkBtn');
-      const failFirstOnBtn = document.getElementById('failFirstOnBtn');
-      const failFirstOffBtn = document.getElementById('failFirstOffBtn');
-      const uploadWallpaperBtn = document.getElementById('uploadWallpaperBtn');
-      const resetWallpaperBtn = document.getElementById('resetWallpaperBtn');
-      const wallpaperInput = document.getElementById('wallpaperInput');
-      const resetLockBtn = document.getElementById('resetLockBtn');
-      const clearCodeBtn = document.getElementById('clearCodeBtn');
+      var settingsOverlay = document.getElementById('settingsOverlay');
+      var closeSettingsBtn = document.getElementById('closeSettingsBtn');
+      var capturedDisplay = document.getElementById('capturedDisplay');
+      var digits4Btn = document.getElementById('digits4Btn');
+      var digits6Btn = document.getElementById('digits6Btn');
+      var peekLightBtn = document.getElementById('peekLightBtn');
+      var peekDarkBtn = document.getElementById('peekDarkBtn');
+      var failFirstOnBtn = document.getElementById('failFirstOnBtn');
+      var failFirstOffBtn = document.getElementById('failFirstOffBtn');
+      var uploadWallpaperBtn = document.getElementById('uploadWallpaperBtn');
+      var resetWallpaperBtn = document.getElementById('resetWallpaperBtn');
+      var wallpaperInput = document.getElementById('wallpaperInput');
+      var resetLockBtn = document.getElementById('resetLockBtn');
+      var clearCodeBtn = document.getElementById('clearCodeBtn');
 
-      /* ---------------------------------------------------------------------
-         PERSISTENCE (OFFLINE LOCALSTORAGE)
-         --------------------------------------------------------------------- */
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.digits === 4 || parsed.digits === 6) state.digits = parsed.digits;
-            if (parsed.statusTheme === 'light' || parsed.statusTheme === 'dark') state.statusTheme = parsed.statusTheme;
-            if (typeof parsed.failFirstAttempt === 'boolean') state.failFirstAttempt = parsed.failFirstAttempt;
-            if (typeof parsed.lastCode === 'string') state.lastCode = parsed.lastCode;
-            if (typeof parsed.customWallpaper === 'string') state.customWallpaper = parsed.customWallpaper;
-          }
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed.digits === 4 || parsed.digits === 6) state.digits = parsed.digits;
+          if (parsed.peekTheme === 'light' || parsed.peekTheme === 'dark') state.peekTheme = parsed.peekTheme;
+          if (typeof parsed.failFirstAttempt === 'boolean') state.failFirstAttempt = parsed.failFirstAttempt;
+          if (typeof parsed.lastCode === 'string') state.lastCode = parsed.lastCode;
+          if (typeof parsed.customWallpaper === 'string') state.customWallpaper = parsed.customWallpaper;
         } catch (err) {
-          // Fail silently if storage is blocked
+          // Ignore storage errors
         }
       }
 
       function saveState() {
+        var payload = JSON.stringify({
+          digits: state.digits,
+          peekTheme: state.peekTheme,
+          failFirstAttempt: state.failFirstAttempt,
+          lastCode: state.lastCode,
+          customWallpaper: state.customWallpaper
+        });
+
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            digits: state.digits,
-            statusTheme: state.statusTheme,
-            failFirstAttempt: state.failFirstAttempt,
-            lastCode: state.lastCode,
-            customWallpaper: state.customWallpaper
-          }));
+          localStorage.setItem(STORAGE_KEY, payload);
         } catch (err) {
-          // Fail silently if quota exceeded
+          // If localStorage quota is exceeded by a large image, still keep settings & code persisted
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              digits: state.digits,
+              peekTheme: state.peekTheme,
+              failFirstAttempt: state.failFirstAttempt,
+              lastCode: state.lastCode,
+              customWallpaper: ''
+            }));
+          } catch (innerErr) {
+            // Ignore storage errors
+          }
         }
       }
 
-      /* ---------------------------------------------------------------------
-         LIVE CLOCK & DATE
-         --------------------------------------------------------------------- */
       function updateClock() {
-        const now = new Date();
-        let hours = now.getHours();
-        const mins = String(now.getMinutes()).padStart(2, '0');
-        hours = hours % 12;
-        if (hours === 0) hours = 12;
-        const timeStr = `${hours}:${mins}`;
+        var now = new Date();
+        var hours = now.getHours() % 12 || 12;
+        var mins = String(now.getMinutes()).padStart(2, '0');
+        lockTime.textContent = hours + ':' + mins;
 
-        lockTime.textContent = timeStr;
-
-        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-        const shortDays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-        lockDate.textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+        var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        var shortDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        lockDate.textContent = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate();
         calDayName.textContent = shortDays[now.getDay()];
         calDayNum.textContent = String(now.getDate());
       }
 
-      /* ---------------------------------------------------------------------
-         UI SYNC & SCREEN TRANSITIONS
-         --------------------------------------------------------------------- */
-      function setScreen(target) {
-        device.setAttribute('data-state', target);
-        if (target === 'lock') {
-          state.failedAttemptDone = false;
-          state.isShaking = false;
-          passcodeDots.classList.remove('shake');
-        }
-        if (target !== 'passcode') {
-          state.entered = '';
-          renderDots();
-          updateCancelDeleteLabel();
-        }
-      }
-
-      function applySettingsUI() {
-        device.classList.toggle('status-dark', state.statusTheme === 'dark');
-        statusLightBtn.classList.toggle('active', state.statusTheme === 'light');
-        statusDarkBtn.classList.toggle('active', state.statusTheme === 'dark');
-        digits4Btn.classList.toggle('active', state.digits === 4);
-        digits6Btn.classList.toggle('active', state.digits === 6);
-        failFirstOnBtn.classList.toggle('active', state.failFirstAttempt);
-        failFirstOffBtn.classList.toggle('active', !state.failFirstAttempt);
-        capturedDisplay.textContent = state.lastCode || '—'.repeat(state.digits);
-
-        if (state.customWallpaper) {
-          wallpaperCustom.src = state.customWallpaper;
-          wallpaper.classList.add('has-custom');
-        } else {
-          wallpaperCustom.removeAttribute('src');
-          wallpaper.classList.remove('has-custom');
-        }
-        renderDots();
-      }
-
       function renderDots() {
-        passcodeDots.innerHTML = '';
-        for (let i = 0; i < state.digits; i++) {
-          const dot = document.createElement('div');
-          dot.className = 'passcode-dot' + (i < state.entered.length ? ' filled' : '');
-          passcodeDots.appendChild(dot);
+        var html = '';
+        for (var i = 0; i < state.digits; i++) {
+          var filled = i < state.entered.length ? ' filled' : '';
+          html += '<span class="passcode-dot' + filled + '"></span>';
         }
+        passcodeDots.innerHTML = html;
       }
 
       function updateCancelDeleteLabel() {
         cancelDeleteBtn.textContent = state.entered.length > 0 ? 'Delete' : 'Cancel';
       }
 
-      /* ---------------------------------------------------------------------
-         LOCK SCREEN SWIPE UP / TAP TO PASSCODE
-         --------------------------------------------------------------------- */
-      let touchStartY = 0;
-      let isDragging = false;
-
-      lockScreen.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('#flashlightBtn') || e.target.closest('#cameraBtn') || e.target.closest('#lockIconBtn')) {
-          return;
+      function setScreen(nextState) {
+        device.setAttribute('data-state', nextState);
+        if (nextState === 'lock') {
+          state.entered = '';
+          state.failedAttemptDone = false;
+          state.isShaking = false;
+          passcodeDots.classList.remove('shake');
+          renderDots();
+          updateCancelDeleteLabel();
+          endPeekHold(true);
+        } else if (nextState === 'passcode') {
+          state.entered = '';
+          state.isShaking = false;
+          passcodeDots.classList.remove('shake');
+          renderDots();
+          updateCancelDeleteLabel();
+        } else if (nextState === 'home') {
+          state.entered = '';
+          state.isShaking = false;
+          renderDots();
+          updateCancelDeleteLabel();
         }
-        touchStartY = e.clientY;
-        isDragging = true;
-      });
+      }
 
-      lockScreen.addEventListener('pointerup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        const deltaY = touchStartY - e.clientY;
-        if (deltaY > 28 || Math.abs(deltaY) < 12) {
+      function applyWallpaper() {
+        var wallEl = document.getElementById('wallpaper') || wallpaper;
+        var imgEl = document.getElementById('wallpaperCustom') || wallpaperCustom;
+        var src = state.customWallpaper || '';
+
+        if (src) {
+          var safeUrl = 'url("' + src.replace(/"/g, '%22') + '")';
+          if (wallEl) {
+            wallEl.classList.add('has-custom');
+            wallEl.style.setProperty('background-image', safeUrl, 'important');
+            wallEl.style.setProperty('background-size', 'cover', 'important');
+            wallEl.style.setProperty('background-position', 'center center', 'important');
+            wallEl.style.setProperty('background-repeat', 'no-repeat', 'important');
+          }
+          if (imgEl) {
+            imgEl.src = src;
+            imgEl.style.setProperty('display', 'block', 'important');
+            imgEl.style.setProperty('opacity', '1', 'important');
+            imgEl.style.setProperty('object-fit', 'cover', 'important');
+          }
+        } else {
+          if (wallEl) {
+            wallEl.classList.remove('has-custom');
+            wallEl.style.removeProperty('background-image');
+            wallEl.style.removeProperty('background-size');
+            wallEl.style.removeProperty('background-position');
+            wallEl.style.removeProperty('background-repeat');
+          }
+          if (imgEl) {
+            imgEl.removeAttribute('src');
+            imgEl.style.removeProperty('display');
+            imgEl.style.removeProperty('opacity');
+            imgEl.style.removeProperty('object-fit');
+          }
+        }
+      }
+
+      function applySettingsUI() {
+        digits4Btn.classList.toggle('active', state.digits === 4);
+        digits6Btn.classList.toggle('active', state.digits === 6);
+        peekLightBtn.classList.toggle('active', state.peekTheme === 'light');
+        peekDarkBtn.classList.toggle('active', state.peekTheme === 'dark');
+        failFirstOnBtn.classList.toggle('active', state.failFirstAttempt);
+        failFirstOffBtn.classList.toggle('active', !state.failFirstAttempt);
+
+        device.classList.toggle('peek-dark', state.peekTheme === 'dark');
+        capturedDisplay.textContent = state.lastCode || '----';
+
+        applyWallpaper();
+
+        renderDots();
+        updateCancelDeleteLabel();
+      }
+
+      /* Lock screen -> Passcode screen (tap or swipe up) */
+      var lockTouchStartY = 0;
+      lockScreen.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 0) {
+          lockTouchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      lockScreen.addEventListener('touchend', function (e) {
+        if (e.target.closest('#lockIconBtn') || e.target.closest('.glass-circle-btn')) return;
+        var endY = (e.changedTouches && e.changedTouches.length > 0) ? e.changedTouches[0].clientY : lockTouchStartY;
+        if (lockTouchStartY - endY > 36 || Math.abs(lockTouchStartY - endY) < 8) {
           setScreen('passcode');
         }
+      }, { passive: true });
+
+      lockScreen.addEventListener('click', function (e) {
+        if (e.target.closest('#lockIconBtn') || e.target.closest('.glass-circle-btn')) return;
+        setScreen('passcode');
       });
 
-      /* Double-tap on Lock Screen lock icon opens hidden settings */
-      let lastLockIconTap = 0;
-      lockIconBtn.addEventListener('click', (e) => {
+      flashlightBtn.addEventListener('click', function (e) { e.stopPropagation(); });
+      cameraBtn.addEventListener('click', function (e) { e.stopPropagation(); });
+
+      /* Double-tap lock icon -> Performer Settings */
+      var lastLockTap = 0;
+      lockIconBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        const now = Date.now();
-        if (now - lastLockIconTap < 360) {
+        var now = Date.now();
+        if (now - lastLockTap < 360) {
+          lastLockTap = 0;
           openSettings();
-          lastLockIconTap = 0;
         } else {
-          lastLockIconTap = now;
+          lastLockTap = now;
         }
       });
 
-      /* ---------------------------------------------------------------------
-         PASSCODE KEYPAD LOGIC
-         --------------------------------------------------------------------- */
-      keypad.addEventListener('pointerdown', (e) => {
-        const btn = e.target.closest('.key-btn');
+      /* Passcode Keypad */
+      keypad.addEventListener('pointerdown', function (e) {
+        var btn = e.target.closest('.key-btn');
         if (!btn) return;
-        const key = btn.getAttribute('data-key');
+        var key = btn.getAttribute('data-key');
         if (!key || state.isShaking) return;
 
         btn.classList.add('pressed');
-        setTimeout(() => btn.classList.remove('pressed'), 160);
+        setTimeout(function () { btn.classList.remove('pressed'); }, 160);
 
         if (state.entered.length < state.digits) {
           state.entered += key;
@@ -1300,7 +1681,7 @@
               state.isShaking = true;
               state.failedAttemptDone = true;
 
-              setTimeout(() => {
+              setTimeout(function () {
                 if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
                   navigator.vibrate([40, 30, 40]);
                 }
@@ -1308,7 +1689,7 @@
                 void passcodeDots.offsetWidth;
                 passcodeDots.classList.add('shake');
 
-                setTimeout(() => {
+                setTimeout(function () {
                   state.entered = '';
                   renderDots();
                   updateCancelDeleteLabel();
@@ -1325,14 +1706,14 @@
               capturedDisplay.textContent = state.lastCode;
             }
 
-            setTimeout(() => {
+            setTimeout(function () {
               setScreen('home');
             }, 135);
           }
         }
       });
 
-      cancelDeleteBtn.addEventListener('click', () => {
+      cancelDeleteBtn.addEventListener('click', function () {
         if (state.isShaking) return;
         if (state.entered.length > 0) {
           state.entered = state.entered.slice(0, -1);
@@ -1343,15 +1724,11 @@
         }
       });
 
-      /* ---------------------------------------------------------------------
-         DISCREET SETTINGS TRIGGER: 1.5s LONG-PRESS ON "EMERGENCY"
-         --------------------------------------------------------------------- */
-      let emergencyTimer = null;
+      /* Emergency 1.5s hold -> Performer Settings */
+      var emergencyTimer = null;
       function startEmergencyHold() {
         clearTimeout(emergencyTimer);
-        emergencyTimer = setTimeout(() => {
-          openSettings();
-        }, 1500);
+        emergencyTimer = setTimeout(openSettings, 1500);
       }
       function endEmergencyHold() {
         clearTimeout(emergencyTimer);
@@ -1361,51 +1738,105 @@
       emergencyBtn.addEventListener('pointerleave', endEmergencyHold);
       emergencyBtn.addEventListener('pointercancel', endEmergencyHold);
 
-      /* ---------------------------------------------------------------------
-         DISCREET PEEK TRIGGER: 1s LONG-PRESS ON "MESSAGES" ICON
-         --------------------------------------------------------------------- */
-      let peekTimer = null;
-      function startPeekHold(e) {
-        e.preventDefault();
-        clearTimeout(peekTimer);
-        peekTimer = setTimeout(() => {
-          if (state.lastCode) {
-            peekReadout.textContent = state.lastCode;
-            peekReadout.classList.add('visible');
-          }
-        }, 1000);
-      }
-      function endPeekHold() {
-        clearTimeout(peekTimer);
-        peekReadout.classList.remove('visible');
-      }
-      messagesPeekBtn.addEventListener('pointerdown', startPeekHold);
-      messagesPeekBtn.addEventListener('pointerup', endPeekHold);
-      messagesPeekBtn.addEventListener('pointerleave', endPeekHold);
-      messagesPeekBtn.addEventListener('pointercancel', endPeekHold);
-      messagesPeekBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+      /* Discreet Messages Peek (350ms hold, 12px jitter tolerance) */
+      var peekTimer = null;
+      var peekStartX = 0;
+      var peekStartY = 0;
+      var peekActive = false;
+      var peekTouchActive = false;
 
-      /* ---------------------------------------------------------------------
-         INSTANT RESET TO LOCK SCREEN
-         Double-tap an empty area of the Home Screen
-         --------------------------------------------------------------------- */
-      let lastHomeTap = 0;
-      homeScreen.addEventListener('click', (e) => {
-        if (e.target.closest('.app-icon')) return;
-        const now = Date.now();
-        if (now - lastHomeTap < 340) {
+      function getCoords(e) {
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+        }
+        return { x: e.clientX || 0, y: e.clientY || 0 };
+      }
+
+      function startPeekHold(e, isTouch) {
+        if (isTouch) {
+          peekTouchActive = true;
+          if (e.cancelable) e.preventDefault();
+        } else if (peekTouchActive || (e.pointerType && e.pointerType !== 'mouse')) {
+          return;
+        }
+
+        clearTimeout(peekTimer);
+        peekActive = false;
+        var c = getCoords(e);
+        peekStartX = c.x;
+        peekStartY = c.y;
+
+        peekTimer = setTimeout(function () {
+          if (!state.lastCode) return;
+          peekActive = true;
+          peekReadout.textContent = state.lastCode;
+          peekReadout.classList.add('visible');
+        }, 350);
+      }
+
+      function movePeekHold(e, isTouch) {
+        if (!peekTimer && !peekActive) return;
+        if (!isTouch && (peekTouchActive || (e.pointerType && e.pointerType !== 'mouse'))) return;
+        var c = getCoords(e);
+        if (Math.hypot(c.x - peekStartX, c.y - peekStartY) > 12) {
+          endPeekHold(isTouch);
+        }
+      }
+
+      function endPeekHold(isTouch) {
+        clearTimeout(peekTimer);
+        peekTimer = null;
+        peekActive = false;
+        peekReadout.classList.remove('visible');
+        if (isTouch) {
+          setTimeout(function () { peekTouchActive = false; }, 120);
+        }
+      }
+
+      messagesPeekBtn.addEventListener('touchstart', function (e) { startPeekHold(e, true); }, { passive: false });
+      messagesPeekBtn.addEventListener('touchmove', function (e) { movePeekHold(e, true); }, { passive: true });
+      messagesPeekBtn.addEventListener('touchend', function () { endPeekHold(true); }, { passive: true });
+      messagesPeekBtn.addEventListener('touchcancel', function () { endPeekHold(true); }, { passive: true });
+
+      messagesPeekBtn.addEventListener('pointerdown', function (e) { startPeekHold(e, false); });
+      messagesPeekBtn.addEventListener('pointermove', function (e) { movePeekHold(e, false); });
+      messagesPeekBtn.addEventListener('pointerup', function () { endPeekHold(false); });
+      messagesPeekBtn.addEventListener('pointercancel', function () { endPeekHold(false); });
+      messagesPeekBtn.addEventListener('pointerleave', function () { endPeekHold(false); });
+
+      /* Home Screen Triple-Tap & Home Indicator Reset */
+      var homeTapCount = 0;
+      var homeTapTimer = null;
+
+      homeScreen.addEventListener('click', function (e) {
+        if (e.target.closest('#messagesPeekBtn')) return;
+        homeTapCount += 1;
+        clearTimeout(homeTapTimer);
+        if (homeTapCount >= 3) {
+          homeTapCount = 0;
           setScreen('lock');
-          lastHomeTap = 0;
-        } else {
-          lastHomeTap = now;
+          return;
+        }
+        homeTapTimer = setTimeout(function () {
+          homeTapCount = 0;
+        }, 420);
+      });
+
+      homeIndicator.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (device.getAttribute('data-state') === 'home') {
+          setScreen('lock');
         }
       });
 
-      /* ---------------------------------------------------------------------
-         SETTINGS DRAWER CONTROLS
-         --------------------------------------------------------------------- */
+      /* Performer Settings Controls */
       function openSettings() {
-        applySettingsUI();
+        endEmergencyHold();
+        endPeekHold(true);
+        capturedDisplay.textContent = state.lastCode || '----';
         settingsOverlay.classList.add('open');
       }
 
@@ -1414,91 +1845,160 @@
       }
 
       closeSettingsBtn.addEventListener('click', closeSettings);
-      settingsOverlay.addEventListener('click', (e) => {
+      settingsOverlay.addEventListener('click', function (e) {
         if (e.target === settingsOverlay) closeSettings();
       });
 
-      digits4Btn.addEventListener('click', () => {
+      digits4Btn.addEventListener('click', function () {
         state.digits = 4;
         state.entered = '';
         saveState();
         applySettingsUI();
       });
 
-      digits6Btn.addEventListener('click', () => {
+      digits6Btn.addEventListener('click', function () {
         state.digits = 6;
         state.entered = '';
         saveState();
         applySettingsUI();
       });
 
-      statusLightBtn.addEventListener('click', () => {
-        state.statusTheme = 'light';
+      peekLightBtn.addEventListener('click', function () {
+        state.peekTheme = 'light';
         saveState();
         applySettingsUI();
       });
 
-      statusDarkBtn.addEventListener('click', () => {
-        state.statusTheme = 'dark';
+      peekDarkBtn.addEventListener('click', function () {
+        state.peekTheme = 'dark';
         saveState();
         applySettingsUI();
       });
 
-      failFirstOnBtn.addEventListener('click', () => {
+      failFirstOnBtn.addEventListener('click', function () {
         state.failFirstAttempt = true;
         state.failedAttemptDone = false;
         saveState();
         applySettingsUI();
       });
 
-      failFirstOffBtn.addEventListener('click', () => {
+      failFirstOffBtn.addEventListener('click', function () {
         state.failFirstAttempt = false;
+        state.failedAttemptDone = false;
         saveState();
         applySettingsUI();
       });
 
-      uploadWallpaperBtn.addEventListener('click', () => {
-        wallpaperInput.click();
-      });
+      function getTargetViewportSize() {
+        var rect = device.getBoundingClientRect();
+        var cssW = Math.max(1, Math.round(rect.width || window.innerWidth || 393));
+        var cssH = Math.max(1, Math.round(rect.height || window.innerHeight || 852));
+        var dpr = Math.min(window.devicePixelRatio || 1, 3);
+        var maxSide = 2200;
+        var scale = Math.min(dpr, maxSide / Math.max(cssW, cssH));
+        return {
+          width: Math.max(1, Math.round(cssW * scale)),
+          height: Math.max(1, Math.round(cssH * scale))
+        };
+      }
 
-      wallpaperInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          if (typeof ev.target.result === 'string') {
-            state.customWallpaper = ev.target.result;
-            saveState();
-            applySettingsUI();
+      function normalizeWallpaperDataUrl(dataUrl, callback) {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var target = getTargetViewportSize();
+            var srcW = img.naturalWidth || img.width;
+            var srcH = img.naturalHeight || img.height;
+            if (!srcW || !srcH) {
+              callback(dataUrl);
+              return;
+            }
+
+            var canvas = document.createElement('canvas');
+            canvas.width = target.width;
+            canvas.height = target.height;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) {
+              callback(dataUrl);
+              return;
+            }
+
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            var scale = Math.max(target.width / srcW, target.height / srcH);
+            var drawW = srcW * scale;
+            var drawH = srcH * scale;
+            var offsetX = (target.width - drawW) / 2;
+            var offsetY = (target.height - drawH) / 2;
+
+            ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+            var quality = 0.85;
+            var output = canvas.toDataURL('image/jpeg', quality);
+            while (output.length > 2600000 && quality > 0.45) {
+              quality -= 0.1;
+              output = canvas.toDataURL('image/jpeg', quality);
+            }
+            callback(output || dataUrl);
+          } catch (err) {
+            callback(dataUrl);
           }
+        };
+        img.onerror = function () {
+          callback(dataUrl);
+        };
+        img.src = dataUrl;
+      }
+
+      uploadWallpaperBtn.addEventListener('click', function () { wallpaperInput.click(); });
+      wallpaperInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var rawResult = ev && ev.target ? ev.target.result : '';
+          if (typeof rawResult !== 'string' || !rawResult) return;
+
+          // Apply immediately as a guaranteed fallback, then swap in the viewport-cropped version
+          state.customWallpaper = rawResult;
+          applyWallpaper();
+          saveState();
+
+          normalizeWallpaperDataUrl(rawResult, function (normalizedUrl) {
+            if (typeof normalizedUrl === 'string' && normalizedUrl) {
+              state.customWallpaper = normalizedUrl;
+              applyWallpaper();
+              saveState();
+            }
+          });
         };
         reader.readAsDataURL(file);
         wallpaperInput.value = '';
       });
 
-      resetWallpaperBtn.addEventListener('click', () => {
+      resetWallpaperBtn.addEventListener('click', function () {
         state.customWallpaper = '';
         saveState();
         applySettingsUI();
       });
 
-      resetLockBtn.addEventListener('click', () => {
+      resetLockBtn.addEventListener('click', function () {
         closeSettings();
         setScreen('lock');
       });
 
-      clearCodeBtn.addEventListener('click', () => {
+      clearCodeBtn.addEventListener('click', function () {
         state.lastCode = '';
         saveState();
         applySettingsUI();
       });
 
-      /* ---------------------------------------------------------------------
-         INIT
-         --------------------------------------------------------------------- */
+      /* Boot */
       loadState();
       updateClock();
       applySettingsUI();
+      setScreen('lock');
       setInterval(updateClock, 15000);
     })();
   </script>
